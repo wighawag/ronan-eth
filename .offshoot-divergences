@@ -27,7 +27,7 @@
 .offshoot-omissions     this repo's own section below the stem's: it omits nothing, and says why its sites' lists are where omissions belong
 pnpm-lock.yaml          the lockfile with mdsvex and rehype-slug added
 web/package.json        mdsvex, which compiles the Markdown posts, and rehype-slug, which gives their headings an id
-web/svelte.config.js    mdsvex as a preprocessor for `.md` (with the VitePress containers and heading ids), and the adapter's `strict: false` (adapter-static's every-route-prerenders check off), both from the posts' arrival
+web/kit.config.ts       mdsvex as a preprocessor for `.md` (with the VitePress containers and heading ids), and the adapter's `strict: false` (adapter-static's every-route-prerenders check off), both from the posts' arrival
 
 # The blog
 web/src/app.css         the VitePress-style custom containers (`::: info`, tip, warning, danger) the posts use
