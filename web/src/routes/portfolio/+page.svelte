@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Head from '$lib/Head.svelte';
-	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-	import PortfolioCard from '$lib/components/PortfolioCard.svelte';
-	import {portfolio} from '$lib/data/portfolio';
+	import Head from '#lib/Head.svelte';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import PortfolioCard from '#lib/components/PortfolioCard.svelte';
+	import {portfolio} from '#lib/data/portfolio.js';
 
 	const title = 'Portfolio';
 	const description = 'Crypto Native Games, Web3 Tools and Creative Projects';

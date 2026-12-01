@@ -5,7 +5,7 @@
 		resolveKind,
 		resolveFrame,
 		redirectTarget,
-	} from '$lib/data/projects';
+	} from '#lib/data/projects.js';
 	import GenericPreview from './GenericPreview.svelte';
 
 	let {project}: {project: Project & {image?: string}} = $props();

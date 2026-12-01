@@ -1,5 +1,5 @@
 import {describe, it, expect} from 'vitest';
-import {enclosureFor, escapeXML, hostOf, renderFeed} from '$lib/blog/feed';
+import {enclosureFor, escapeXML, hostOf, renderFeed} from '#lib/blog/feed.js';
 
 const HOST = 'https://example.com';
 

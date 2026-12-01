@@ -1,5 +1,5 @@
 <script lang="ts">
-	import {url} from '$lib/kit/paths';
+	import {url} from '#lib/kit/paths.js';
 
 	const feed = $derived(url('/feed.xml'));
 </script>

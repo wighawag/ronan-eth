@@ -1,6 +1,6 @@
 import {error} from '@sveltejs/kit';
-import {projects, resolveKind, resolveFrame} from '$lib/data/projects';
-import {bySlug} from '$lib/data/portfolio';
+import {projects, resolveKind, resolveFrame} from '#lib/data/projects.js';
+import {bySlug} from '#lib/data/portfolio.js';
 import type {EntryGenerator, PageLoad} from './$types';
 
 // Prerender one page per project id. For 'embed' projects the generated HTML is

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import {onMount} from 'svelte';
-	import Head from '$lib/Head.svelte';
-	import {route} from '$lib';
+	import Head from '#lib/Head.svelte';
+	import {route} from '#lib';
 	import {
 		resolveKind,
 		resolveFrame,
 		redirectTarget,
 		embedSrc,
 		isRemoteEmbed,
-	} from '$lib/data/projects';
+	} from '#lib/data/projects.js';
 	import type {PageData} from './$types';
 
 	let {data}: {data: PageData} = $props();

@@ -5,7 +5,7 @@ import {
 	listPosts,
 	type BasePost,
 	type PostsSource,
-} from '$lib/blog/posts';
+} from '#lib/blog/posts.js';
 
 type TestPost = BasePost & {published?: boolean};
 

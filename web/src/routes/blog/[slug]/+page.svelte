@@ -1,9 +1,9 @@
 <script lang="ts">
-	import {formatDate} from '$lib/utils';
-	import Head from '$lib/Head.svelte';
-	import {route} from '$lib';
-	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-	import '$lib/components/blog/prism-theme.css';
+	import {formatDate} from '#lib/utils.js';
+	import Head from '#lib/Head.svelte';
+	import {route} from '#lib';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import '#lib/components/blog/prism-theme.css';
 
 	let {data} = $props();
 

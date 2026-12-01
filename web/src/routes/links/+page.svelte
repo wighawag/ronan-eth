@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Head from '$lib/Head.svelte';
-	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-	import LinkCard from '$lib/components/LinkCard.svelte';
-	import {list} from '$lib/data/links';
+	import Head from '#lib/Head.svelte';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import LinkCard from '#lib/components/LinkCard.svelte';
+	import {list} from '#lib/data/links.js';
 
 	const title = 'Links';
 	const description = 'Where to find me online';

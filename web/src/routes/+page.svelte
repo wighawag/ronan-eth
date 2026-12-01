@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Head from '$lib/Head.svelte';
-	import {route} from '$lib';
+	import Head from '#lib/Head.svelte';
+	import {route} from '#lib';
 </script>
 
 <Head home={true} />

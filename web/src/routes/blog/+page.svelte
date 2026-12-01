@@ -1,7 +1,7 @@
 <script lang="ts">
-	import {formatDate} from '$lib/utils';
-	import Head from '$lib/Head.svelte';
-	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
+	import {formatDate} from '#lib/utils.js';
+	import Head from '#lib/Head.svelte';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 
 	let {data} = $props();
 
