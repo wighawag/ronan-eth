@@ -2,6 +2,7 @@
 	import {formatDate} from '#lib/utils.js';
 	import Head from '#lib/Head.svelte';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import {url} from '#lib/kit/paths.js';
 
 	let {data} = $props();
 
@@ -46,17 +47,17 @@
 						<div class="flex-shrink-0">
 							{#if post.image.endsWith('.gif')}
 								<picture>
-									<source srcset={gifToPng(post.image)} type="image/png" />
+									<source srcset={url(gifToPng(post.image))} type="image/png" />
 									<img
 										class="h-48 w-full object-cover"
-										src={post.image}
+										src={url(post.image)}
 										alt={post.title}
 									/>
 								</picture>
 							{:else}
 								<img
 									class="h-48 w-full object-cover"
-									src={post.image}
+									src={url(post.image)}
 									alt={post.title}
 								/>
 							{/if}

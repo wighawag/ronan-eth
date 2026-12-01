@@ -1,4 +1,7 @@
 <script lang="ts">
+	import {route} from '#lib';
+	import {url as assetURL} from '#lib/kit/paths.js';
+
 	interface Props {
 		id: string;
 		url: string;
@@ -10,15 +13,16 @@
 
 	let {id, url, title, description, name, image}: Props = $props();
 
-	let src = $derived(image || `/images/portfolio/${id}-preview.png`);
+	let src = $derived(assetURL(image || `/images/portfolio/${id}-preview.png`));
 	let external = $derived(url.startsWith('http'));
+	let href = $derived(external ? url : route(url));
 </script>
 
 <div
 	class="flex flex-col overflow-hidden rounded-lg bg-gray-950 shadow-sm shadow-slate-400"
 >
 	<div class="flex-shrink-0">
-		<a href={url} target={external ? '_blank' : undefined} rel="noreferrer">
+		<a {href} target={external ? '_blank' : undefined} rel="noreferrer">
 			<img class="h-48 w-full object-cover" {src} alt={name} />
 		</a>
 	</div>
@@ -26,7 +30,7 @@
 		<div class="flex-1">
 			<p class="text-xl font-medium text-yellow-300">
 				<a
-					href={url}
+					{href}
 					target={external ? '_blank' : undefined}
 					rel="noreferrer"
 					class="underline">{name}</a

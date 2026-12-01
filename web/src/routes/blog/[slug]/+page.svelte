@@ -3,6 +3,7 @@
 	import Head from '#lib/Head.svelte';
 	import {route} from '#lib';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import {url} from '#lib/kit/paths.js';
 	import '#lib/components/blog/prism-theme.css';
 
 	let {data} = $props();
@@ -50,7 +51,7 @@
 							<track default kind="captions" srclang="en" />
 						</video>
 					{:else if meta.image}
-						<img src={meta.image} class="max-w-prose" alt="Banner" />
+						<img src={url(meta.image)} class="max-w-prose" alt="Banner" />
 						{#if meta.caption}
 							<p class="-mt-6 text-sm">
 								{meta.captionLabel ? meta.captionLabel + ': ' : ''}<a

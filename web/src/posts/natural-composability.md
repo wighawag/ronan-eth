@@ -12,7 +12,7 @@ In this article, after proposing our own definition of the term, we will explore
 ## Autonomous Worlds, A Definition
 
 <p align="center">
-<img style="padding-bottom:2em;" src="/images/blog/conquest-render.png" alt="Conquest's autonomous world">
+<img style="padding-bottom:2em;" src="../../images/blog/conquest-render.png" alt="Conquest's autonomous world">
 </p>
 
 At [Etherplay](https://etherplay.io), we have been building fully on-chain games since 2016-[2017](https://etherplay.io/blog/our-first-unstoppable-game-tug-of-war/) and what we consider to be Autonomous Worlds since [early 2019](https://github.com/wighawag/the_eternal_dungeon/commit/b283988cccf37c63c290b5bd5465bfe5bb3dc7ad) following in the footsteps of [Huntercoin](https://xaya.io/huntercoin-legacy). We started our adventure with the aptly named "[Ethernal](https://ethernal.land/)" in collaboration with [Jia](https://twitter.com/OhJia), and then launched the autonomous version of [Conquest.eth](https://conquest.game) in April 2022 which will remain live until [Gnosis](https://www.gnosis.io/), the chain it runs on, dies if ever (See our recent [announcement](https://etherplay.io/blog/conquest-is-open-source/)). And so naturally, while there are different perspectives on the subject (see [survey](https://medium.com/@syora/the-survey-of-the-definition-of-autonomous-world-30407d07895a)), we've developed our own distinctive definition. Additionally, we've coined an equivalent term: ["Infinite Games"](https://ronan.eth.limo/blog/infinite-games/).
@@ -60,7 +60,7 @@ Now that we have our definition out of the way, let's discuss the potential for 
 ## Permissionless API
 
 <p align="center">
-<img style="padding-bottom:2em;" src="/images/blog/conquest-composability.png" alt="Conquest's Composability">
+<img style="padding-bottom:2em;" src="../../images/blog/conquest-composability.png" alt="Conquest's Composability">
 </p>
 
 Onchain games all have an open and permissionless API. Such an API can even be considered as raw database access since its data format and access pattern are not prescribed. This is a given due to the nature of smart contracts and the blockchain networks they run on, but the type of data being provided can have a profound effect on the potential composability. As game designers we thus need to think carefully about the API we expose and make sure it provides the necessary information for interesting extensions to be possible/easier. It is often a hard trade-off as extra computation/storage cost is often needed to let this data be (more) accessible.
@@ -128,7 +128,7 @@ In essence, a new game emerges, which is driven by player interactions, but in t
 Let’s explore this with the following diagram:
 
 <p align="center">
-<img style="padding-bottom:2em;" src="/images/blog/natural-composability.png" alt="Diagram explaining Natural Composability">
+<img style="padding-bottom:2em;" src="../../images/blog/natural-composability.png" alt="Diagram explaining Natural Composability">
 </p>
 
 In the diagram, the game starts with the Genesis World and its accompanying immutable set of rules (RULE 0) that defines a set of input for players. But because of the social coordination required to play the game, the game really happens in the interaction among players (P1, P2, P3) and the ruleset/inputs defined by RULE 0. This is what the game is as a whole. This is our Genesis World.
@@ -160,7 +160,7 @@ The main difference is that with fixed assets like Cryptokitties, Loot and Defi,
 ## [Stratagems](https://stratagems.world): Harnessing Natural Composability
 
 <p align="center">
-<img style="padding-bottom:2em;" src="/images/blog/stratagems-screenshot.png" alt="Stratagems's screenshot">
+<img style="padding-bottom:2em;" src="../../images/blog/stratagems-screenshot.png" alt="Stratagems's screenshot">
 </p>
 
 We call this "Natural composability" because every Autonomous World has it whether they want it or not, and no particular entity has control over it.

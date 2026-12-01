@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {onMount} from 'svelte';
+	import {url} from '#lib/kit/paths.js';
 	import {
 		type Project,
 		resolveKind,
@@ -83,7 +84,7 @@
 		{#if project.image}
 			<img
 				class="h-full w-full object-cover"
-				src={project.image}
+				src={url(project.image)}
 				alt={project.name}
 				loading="lazy"
 				draggable="false"

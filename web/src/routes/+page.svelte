@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Head from '#lib/Head.svelte';
 	import {route} from '#lib';
+	import {url} from '#lib/kit/paths.js';
 </script>
 
 <Head home={true} />
@@ -11,7 +12,7 @@
 		<div class="absolute inset-0">
 			<img
 				class="h-full w-full object-cover"
-				src="/images/header-background.jpeg"
+				src={url('/images/header-background.jpeg')}
 				alt=""
 			/>
 			<div
@@ -27,7 +28,7 @@
 					<div class="relative">
 						<img
 							class="h-16 w-16 rounded-full"
-							src="/maskable_icon_512x512.png"
+							src={url('/maskable_icon_512x512.png')}
 							alt="Ronan Sandford"
 						/>
 						<span
@@ -58,7 +59,7 @@
 					>
 						<img
 							class="h-16 w-16"
-							src="/images/portfolio/conquest-icon.png"
+							src={url('/images/portfolio/conquest-icon.png')}
 							alt="game developer"
 						/>
 					</div>
@@ -86,7 +87,7 @@
 					>
 						<img
 							class="h-16 w-16"
-							src="/images/portfolio/hardhat-deploy-icon.png"
+							src={url('/images/portfolio/hardhat-deploy-icon.png')}
 							alt="web3 architect"
 						/>
 					</div>
@@ -126,7 +127,7 @@
 					>
 						<img
 							class="h-16 w-16"
-							src="/images/portfolio/mandalas-icon.png"
+							src={url('/images/portfolio/mandalas-icon.png')}
 							alt="tinkerer"
 						/>
 					</div>
