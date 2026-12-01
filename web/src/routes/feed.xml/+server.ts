@@ -1,8 +1,8 @@
 import {statSync} from 'node:fs';
 import {join} from 'node:path';
-import {hostOf, renderFeed} from '$lib/blog/feed';
-import {feedPosts} from '$lib/blog/posts';
-import {postsSource} from '$lib/blog/source';
+import {hostOf, renderFeed} from '#lib/blog/feed.js';
+import {feedPosts} from '#lib/blog/posts.js';
+import {postsSource} from '#lib/blog/source.js';
 import {name, description, canonicalURL} from '../../web-config.json';
 
 export const prerender = true;
