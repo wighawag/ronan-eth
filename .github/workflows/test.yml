@@ -1,58 +1,29 @@
+# What a green tree means, on every push and pull request: the format check and
+# the root `verify` script. A descendant keeps this file as it is and changes
+# its own `verify` script in package.json instead.
 name: test
 
-# Runs `pnpm verify` (web check, test, build) on every push and pull request.
-# The template this site grows from ships no CI on purpose and asks each project
-# to wire `pnpm verify` into its own; this is that wiring.
-#
-# The offshoot-divergences test compares this node with the stem commit it last
-# merged, so the job needs full history, the `offshoot` config branch (fetched
-# with every branch by `fetch-depth: 0`) and the `stem` remote that branch's
-# fanout.config.json names.
 on:
   push:
-    branches: [main]
   pull_request:
-  workflow_dispatch: {}
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
 
 jobs:
-  verify:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Setup pnpm
-        # NO `version` input: the action reads `packageManager` from package.json.
-        uses: pnpm/action-setup@v5
-
-      - name: Setup Node
-        uses: actions/setup-node@v5
+      - uses: actions/checkout@v5
+      # pnpm's version comes from package.json's packageManager (giving it a
+      # `version:` here as well fails with ERR_PNPM_BAD_PM_VERSION).
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
-
-      - name: Fetch the stem
-        run: |
-          stem=$(git show origin/offshoot:fanout.config.json 2>/dev/null | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>{try{const c=JSON.parse(s).stem;if(typeof c==="string")process.stdout.write(c.replace(/^github:/,""))}catch{}})')
-          if [ -n "$stem" ]; then
-            git remote add stem "https://github.com/$stem.git"
-            git fetch --no-tags stem
-          else
-            echo "no stem named in fanout.config.json: nothing to fetch"
-          fi
-
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      - name: Verify
-        run: pnpm verify
+      # web/test/offshoot-divergences.test.ts compares against the stem, which
+      # a single-commit checkout does not have (see the script's header).
+      - run: node scripts/fetch-stems.mjs
+      - run: pnpm install --frozen-lockfile
+      # For a descendant's browser tests (vitest's browser mode).
+      - run: pnpm --filter ./web exec playwright install --with-deps chromium
+      - run: pnpm format:check
+      - run: pnpm verify

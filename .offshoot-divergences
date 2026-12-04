@@ -25,6 +25,7 @@
 
 # The workspace
 .offshoot-omissions                              this site's own list: the template's two sample posts, which would publish as placeholder articles beside the real ones
+pnpm-workspace.yaml                              protobufjs' install script skipped (pinnace's), as pnpm 10 did
 package.json                                     the workspace's name, and pinnace, which builds the embedded projects
 pnpm-lock.yaml                                   the lockfile with pinnace added
 web/package.json                                 the build followed by `scripts/embed-projects.mjs`, which copies the embedded projects in
