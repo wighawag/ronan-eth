@@ -23,6 +23,9 @@
 # list is its own, written against this repo, and until it writes one it
 # carries this file unchanged and the check says it has none.
 
+# The repo's identity
+README.md                                              this template's README: what it adds to template-svelte, how to run it
+
 # The workspace
 .offshoot-omissions     this repo's own section below the stem's: it omits nothing, and says why its sites' lists are where omissions belong
 pnpm-lock.yaml          the lockfile with mdsvex and rehype-slug added
