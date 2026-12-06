@@ -25,6 +25,6 @@ The site is at <http://localhost:5173> (vite prints the address). In a fresh clo
 
 ## Deploy
 
-`.github/workflows/ipfs-pin.yml` builds on every push and pull request, and on a push to `main` publishes the build to IPFS through [pinnace](https://github.com/wighawag/pinnace); the name `ronan.eth` resolves to it.
+`.github/workflows/ipfs-pin.yml` builds on every push and pull request to `main`, and on a push publishes the build to IPFS through [pinnace](https://github.com/wighawag/pinnace); the name `ronan.eth` resolves to it.
 
 `AGENTS.md` states the code conventions and the tests that hold them.
