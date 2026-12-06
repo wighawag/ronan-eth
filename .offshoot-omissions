@@ -48,7 +48,7 @@
 
 # ---------------------------------------------------------------------------
 # `template-svelte-tailwind-blog` OMITS NOTHING, and that sentence has been RUN
-# rather than asserted: `node scripts/check-omissions.mjs` against
+# rather than asserted: `offshoot tree check omissions` against
 # `template-svelte-tailwind` reports zero paths dropped, most recently on the
 # cascade that brought this file down from the root.
 #
@@ -58,10 +58,8 @@
 # exactly where a stem-relative entry belongs. This file stays EMPTY: an entry
 # here would be a claim that the blog template lacks something
 # `template-svelte-tailwind` has, which is a different statement from anything
-# true of a descendant, and `offshoot-omissions.test.ts` would fail on it.
+# true of a descendant, and `offshoot tree check omissions` would fail on it.
 #
-# THE MACHINERY USED TO LIVE HERE, as the second of the tree's two copies, and it
-# arrives from `template-svelte` now like everything else. The paragraph this
-# replaces said that until someone paid for a tree-wide cascade, a change to one
-# of the three files belonged in BOTH copies. Somebody paid; there is one copy;
-# so that change belonged in this merge rather than in a promise.
+# THE MACHINERY USED TO LIVE HERE, as the second of the tree's two copies of
+# the check scripts. It moved to `template-svelte`, then out of the tree into
+# offshoot itself (`offshoot tree`), so there is no copy here to keep in step.
