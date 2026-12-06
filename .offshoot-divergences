@@ -23,10 +23,8 @@
 # list is its own, written against this repo, and until it writes one it
 # carries this file unchanged and the check says it has none.
 
-# The repo's identity
-README.md               this template's README: the blog it adds to template-svelte-tailwind, how to run it
-
 # The workspace
+README.md                                        the site's README: what it is, how it is developed and published
 .offshoot-omissions                              this site's own list: the template's two sample posts, which would publish as placeholder articles beside the real ones
 pnpm-workspace.yaml                              protobufjs' install script skipped (pinnace's), as pnpm 10 did
 package.json                                     the workspace's name, and pinnace, which builds the embedded projects
