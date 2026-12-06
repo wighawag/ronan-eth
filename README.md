@@ -1,6 +1,6 @@
 # ronan-eth
 
-Ronan Sandford's personal website, [ronan.eth](https://ronan.eth.limo): a portfolio, the projects (some embedded live in the page) and a blog. A static SvelteKit site built on [template-svelte-tailwind-blog](https://github.com/wighawag/template-svelte-tailwind-blog), which it tracks through the `stem` git remote: [`TEMPLATE-TREE-NODE.md`](TEMPLATE-TREE-NODE.md) says how it takes an update from it, and [`TEMPLATE-TREE.md`](TEMPLATE-TREE.md) what it inherits.
+Ronan Sandford's personal website, [ronan.eth](https://ronan.eth.limo): a portfolio, the projects (some embedded live in the page) and a blog. A static SvelteKit site built on [template-svelte-tailwind-blog](https://github.com/wighawag/template-svelte-tailwind-blog), which it tracks through the `stem` git remote: [`TEMPLATE-TREE-NODE.md`](https://github.com/wighawag/template-svelte/blob/main/TEMPLATE-TREE-NODE.md) says how it takes an update from it, and [`TEMPLATE-TREE.md`](TEMPLATE-TREE.md) what it inherits.
 
 ## Develop
 
@@ -14,7 +14,7 @@ pnpm verify         # type check, unit tests, static build into web/build
 pnpm serve          # serves web/build on port 8080 as an IPFS gateway would
 ```
 
-The site is at <http://localhost:5173> (vite prints the address). In a fresh clone, run `node scripts/fetch-stems.mjs` once before `pnpm verify`: one of its tests compares this repository with its template, and fails until it has been fetched.
+The site is at <http://localhost:5173> (vite prints the address). In a fresh clone, run `pnpm exec offshoot tree fetch-stems` once before `pnpm verify`: one of its tests compares this repository with its template, and fails until it has been fetched.
 
 ## Where things are
 

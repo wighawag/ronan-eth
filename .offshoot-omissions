@@ -8,7 +8,8 @@
 #
 # Listing the path here does not change what git does - the conflict still
 # happens - but it makes the answer a lookup instead of an excavation, and
-# `scripts/apply-omissions.sh` turns the resolution into one command.
+# `pnpm exec offshoot tree apply-omissions` turns the resolution into one
+# command.
 #
 # FORMAT. One path per line, relative to the repo root. `#` starts a comment.
 # Give every entry a reason: the next person's question is never "which file",
@@ -18,26 +19,23 @@
 # but name one only when the whole directory is what you replaced, because the
 # entry also asserts that nothing under it exists.
 #
-# THREE GUARDS, all pointing different ways:
+# THE CHECKS are offshoot's (`offshoot tree`, configured in
+# `offshoot.config.json`, run by `web/test/offshoot-tree.test.ts`):
 #
-#   web/test/offshoot-omissions.test.ts   every LISTED path is still absent
-#   scripts/check-omissions.mjs           every ABSENT path is listed (needs the stem)
-#   scripts/apply-omissions.sh            re-drop them all, and run both checks
+#   offshoot tree check omissions     every LISTED path is absent, and every
+#                                     path dropped from the stem is listed
+#   offshoot tree apply-omissions     re-drop them all, then run the checks
+#                                     against the stem being merged
 #
 # ENTRIES ARE STEM-RELATIVE: what belongs here is what THIS repo drops from ITS
 # stem, `template-svelte-tailwind-blog`. That template's own list is empty, so
 # there is nothing to copy down and nothing of its should ever appear here.
 #
 # ---------------------------------------------------------------------------
-# THE MACHINERY LIVES AT `template-svelte`, THE ROOT OF THIS TREE, and cascades
-# down from there. The other three files named above are byte-identical at every
-# node, with one stated exception inside `apply-omissions.sh` for the two repos
-# that also run a dangling-import check. It was written twice before that, once
-# on each branch of the tree, and the two copies had diverged into two variants
-# of `check-omissions.mjs` within the week - identical in behaviour, nineteen
-# lines apart in what they claimed. An ancestor is the distribution point for
-# shared machinery even when it has nothing of its own to guard; the alternative
-# is that divergence-by-copy, which is measured rather than feared.
+# THE MACHINERY IS OFFSHOOT'S (`offshoot tree`), configured by the same
+# `offshoot.config.json` at every node. It was copied into every node before
+# that, and the copies had drifted apart within the week; a fix to a check is
+# now a release of offshoot rather than a cascade.
 
 # ---------------------------------------------------------------------------
 # THE TEMPLATE'S TWO SAMPLE POSTS, which exist to show the blog working with
@@ -48,7 +46,7 @@
 # LISTED AS TWO FILES AND NOT AS `web/src/posts`, which is the distinction worth
 # noticing: the DIRECTORY is very much wanted here and full of this repo's own
 # content, so a directory entry would be a claim that it should be absent - and
-# `offshoot-omissions.test.ts` would fail on it immediately, correctly. Name the
+# `offshoot tree check omissions` would fail on it immediately, correctly. Name the
 # directory only when the whole directory is what you replaced.
 #
 # These two were the first thing the omissions guard reported in this repo, on the
