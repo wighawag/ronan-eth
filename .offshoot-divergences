@@ -24,7 +24,7 @@
 # carries this file unchanged and the check says it has none.
 
 # The repo's identity
-README.md                                              this template's README: what it adds to template-svelte, how to run it
+README.md               this template's README: the blog it adds to template-svelte-tailwind, how to run it
 
 # The workspace
 .offshoot-omissions     this repo's own section below the stem's: it omits nothing, and says why its sites' lists are where omissions belong
